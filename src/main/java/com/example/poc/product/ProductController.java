@@ -1,5 +1,6 @@
 package com.example.poc.product;
 
+import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -42,5 +43,12 @@ public class ProductController {
         return PRODUCTS.stream()
                 .filter(product -> product.name().toLowerCase().contains(name.toLowerCase()))
                 .toList();
+    }
+
+    @GetMapping("/cheapest")
+    public Product getCheapestProduct() {
+        return PRODUCTS.stream()
+                .min(Comparator.comparingInt(Product::points))
+                .orElseThrow();
     }
 }
