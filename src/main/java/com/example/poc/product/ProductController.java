@@ -58,4 +58,11 @@ public class ProductController {
                 .max(Comparator.comparingInt(Product::points))
                 .orElseThrow();
     }
+
+    @GetMapping("/total-points")
+    public int getTotalPoints() {
+        return PRODUCTS.stream()
+                .mapToInt(Product::points)
+                .sum();
+    }
 }
