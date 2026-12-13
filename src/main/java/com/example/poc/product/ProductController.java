@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -34,5 +35,12 @@ public class ProductController {
     @GetMapping("/count")
     public int getProductCount() {
         return PRODUCTS.size();
+    }
+
+    @GetMapping("/search")
+    public List<Product> searchProducts(@RequestParam String name) {
+        return PRODUCTS.stream()
+                .filter(product -> product.name().toLowerCase().contains(name.toLowerCase()))
+                .toList();
     }
 }
