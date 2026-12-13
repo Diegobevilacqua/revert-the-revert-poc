@@ -51,4 +51,11 @@ public class ProductController {
                 .min(Comparator.comparingInt(Product::points))
                 .orElseThrow();
     }
+
+    @GetMapping("/most-expensive")
+    public Product getMostExpensiveProduct() {
+        return PRODUCTS.stream()
+                .max(Comparator.comparingInt(Product::points))
+                .orElseThrow();
+    }
 }
