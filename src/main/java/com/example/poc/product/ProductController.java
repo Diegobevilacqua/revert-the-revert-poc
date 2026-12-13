@@ -30,4 +30,9 @@ public class ProductController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @GetMapping("/count")
+    public int getProductCount() {
+        return PRODUCTS.size();
+    }
 }
