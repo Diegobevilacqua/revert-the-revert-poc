@@ -1,0 +1,3 @@
+spring:
+  application:
+    name: revert-the-revert-poc
